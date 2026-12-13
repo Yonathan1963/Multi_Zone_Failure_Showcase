@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-zone Failure Showcase</title>
+<meta name="description" content="Pick a multi-zone design, break a zone, and watch step by step what survives: quorum placement, survivor capacity and quotas, identity and break-glass access.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="grow">
+    <h1 data-i18n="title">Multi-zone Failure Showcase</h1>
+    <p data-i18n="subtitle">Part 17 of “Learning by Doing: AI Data Centers &amp; AI Networking Infrastructure” · A multi-zone AI data center region</p>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-en" aria-pressed="true">EN</button>
+    <button id="lang-de" aria-pressed="false">DE</button>
+  </div>
+</header>
+
+<nav aria-label="Playback">
+  <button id="b-restart" title="Restart (Home)"><span aria-hidden="true">⏮</span><span data-i18n="restart">Restart</span></button>
+  <button id="b-back" title="Previous step (←)"><span aria-hidden="true">◀</span><span data-i18n="back">Back</span></button>
+  <button id="b-play" class="primary" title="Play / Pause (Space)"><span aria-hidden="true" id="playicon">▶</span><span id="playtxt">Play</span></button>
+  <button id="b-step" title="Next step (→)"><span data-i18n="step">Step</span><span aria-hidden="true">▶|</span></button>
+  <label class="cap"><span data-i18n="speed">Speed</span>
+    <select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+  </label>
+  <div class="navinfo">
+    <span><span data-i18n="stepword">Step</span> <b id="stepnum">0 / 0</b></span>
+    <div id="prog" aria-hidden="true"><i></i></div>
+    <span><span data-i18n="clock">Incident clock</span> <b id="clock">–</b></span>
+  </div>
+</nav>
+
+<main>
+  <section id="left" aria-label="Scenario and design">
+    <h2 data-i18n="scenh">1. Pick a scenario</h2>
+    <div id="scens" class="scens" role="radiogroup"></div>
+    <p class="cap" id="scenintro"></p>
+    <h2 data-i18n="concepth">2. Pick a design concept</h2>
+    <div id="concepts" class="concepts" role="radiogroup"></div>
+    <div class="spec">
+      <h3 data-i18n="spech">This design</h3>
+      <ul id="spec"></ul>
+    </div>
+    <div class="predict">
+      <h3 data-i18n="predh">3. Your prediction</h3>
+      <p class="cap" data-i18n="predq">Before you press Play: what happens when the zone fails?</p>
+      <div class="predbtns" role="group">
+        <button data-pred="ok" data-i18n="p_ok">Survives</button>
+        <button data-pred="deg" data-i18n="p_deg">Degrades</button>
+        <button data-pred="fail" data-i18n="p_fail">Fails</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="center" aria-label="Region">
+    <div id="banner" class="banner" aria-live="polite"></div>
+    <div id="stage"></div>
+    <div class="legend">
+      <span><i class="lg rep"></i><span data-i18n="lgrep">replica (8 accelerators)</span></span>
+      <span><i class="lg rep down"></i><span data-i18n="lgdown">lost</span></span>
+      <span><i class="lg rep hot"></i><span data-i18n="lghot">overloaded</span></span>
+      <span>◉ <span data-i18n="lgvote">voting replica</span></span>
+      <span>★ <span data-i18n="lglead">leader / primary</span></span>
+      <span><i class="lg flow"></i><span data-i18n="lgflow">requests per second</span></span>
+    </div>
+  </section>
+
+  <section id="right" aria-label="Progress and explanation">
+    <div class="tiles" id="tiles"></div>
+    <div class="chartbox">
+      <div class="charthead"><span data-i18n="charth">Served vs. target, per step</span></div>
+      <svg id="chart" viewBox="0 0 320 96" role="img" aria-label="Served requests per step"></svg>
+    </div>
+    <div id="intro" class="intro"></div>
+    <div id="card" class="card" hidden aria-live="polite">
+      <div class="kick"><span id="rstep"></span><span id="rtime"></span></div>
+      <h3 id="rtitle"></h3>
+      <div id="rbody"></div>
+      <pre id="rwire"></pre>
+      <div class="timer" title="Time until the next step"><i id="timer"></i></div>
+    </div>
+    <div id="verdict" class="verdict" hidden></div>
+    <details>
+      <summary data-i18n="allsteps">All steps</summary>
+      <ol id="toc"></ol>
+    </details>
+  </section>
+</main>
+<footer><span data-i18n="foot">Simulation for learning: all designs, numbers and times are illustrative. Scenario 1 follows the pattern of the public Google Cloud incident report for europe-west9 (April 2023). No real systems are called.</span> · <span data-i18n="keys">Keys: Space = play/pause, → = step, ← = back.</span></footer>
+
+<script src="js/scenarios.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
